@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@alfadormx/blocks/Layout.astro';
+import Header from '@alfadormx/blocks/composite/Header.astro';
+import Footer from '@alfadormx/blocks/composite/Footer.astro';
+import NavigationTree from '@alfadormx/blocks/composite/NavigationTree.astro';
+import ModalBlock from '@alfadormx/blocks/layout/Modal.astro';
+import Button from '@alfadormx/blocks/primitives/Button.astro';
+import LanguageToggle from '@alfadormx/blocks/primitives/LanguageToggle.astro';
+import type { LanguageToggleProps } from '@alfadormx/blocks/types/languagetoggle';
+import type { MetaData } from '@alfadormx/blocks/types/metadata';
+import { useCopy } from '@alfadormx/blocks/copy';
+import {
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_ACTION,
+  addressLines,
+  anchorNav,
+  homeUrl,
+} from '~/site';
+
+interface Props {
+  langCode: string;
+  metadata?: Partial<MetaData>;
+}
+
+const { langCode, metadata } = Astro.props;
+const { copy } = useCopy(Astro, 'home');
+const { nav, footer, contact } = copy;
+const anchors = anchorNav(nav);
+
+const LANGUAGES: LanguageToggleProps = {
+  labelFormat: 'code',
+  gap: 'tight',
+  defaultButtonConfig: { variant: 'link', size: 'sm', class: 'px-1.5 tracking-[0.15em]' },
+  activeButtonConfig: { intent: 'primary', class: 'font-semibold' },
+  inactiveButtonConfig: { intent: 'neutral', class: 'text-muted hover:text-emphasis' },
+};
+
+const ON_DARK =
+  'text-background [--color-link:var(--color-background)] [--color-link-hover:var(--color-accent)]';
+---
+
+<BaseLayout langCode={langCode} metadata={metadata}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </Fragment>
+
+  <Header
+    isSticky
+    container={{
+      background: { class: 'bg-background/90 backdrop-blur border-b border-border' },
+      spacing: { padding: 'py-3 px-5 md:py-4 md:px-8 lg:px-12' },
+    }}
+    logo={{
+      href: homeUrl(langCode),
+      'aria-label': nav.home,
+      label: nav.brand,
+      subtitle: nav.role,
+      orientation: 'vertical',
+      variant: 'link',
+      intent: 'neutral',
+      class: 'order-first items-start p-0 text-emphasis hover:no-underline',
+      labelClass: 'font-title text-2xl md:text-[1.7rem] font-normal leading-none tracking-tight',
+      subtitleClass: 'mt-1 text-[0.65rem] font-medium uppercase tracking-[0.32em] text-muted',
+    }}
+    rightNavigationTreeHorizontal={{
+      items: anchors,
+      class: 'hidden lg:flex',
+      defaultItemConfig: { size: 'sm', class: 'font-medium text-normal hover:text-primary' },
+    }}
+    languageToggle={{ ...LANGUAGES, class: 'hidden md:flex' }}
+    rightButtons={[
+      {
+        ...WHATSAPP_ACTION,
+        label: nav.whatsapp,
+        size: 'sm',
+        class: 'hidden md:inline-flex px-4',
+      },
+      {
+        'data-modal-trigger': 'site-menu',
+        'aria-label': nav.menuLabel,
+        icon: { name: 'heroicons:bars-3' },
+        variant: 'ghost',
+        intent: 'neutral',
+        class: 'lg:hidden',
+      },
+    ]}
+  />
+
+  <ModalBlock
+    id="site-menu"
+    aria-label={nav.menuTitle}
+    position="right"
+    size="sm"
+    class="bg-background mx-0 h-full max-h-none p-6 pt-16"
+  >
+    <NavigationTree
+      items={anchors}
+      defaultItemConfig={{
+        variant: 'link',
+        size: 'lg',
+        class: 'font-title text-2xl',
+        'data-modal-close': '',
+      }}
+    />
+    <Button {...WHATSAPP_ACTION} label={nav.whatsappLabel} class="mt-8 self-start" />
+    <LanguageToggle {...LANGUAGES} class="mt-8 border-t border-border pt-6" />
+  </ModalBlock>
+
+  <main>
+    <slot />
+  </main>
+
+  <Footer
+    container={{
+      class: `bg-tertiary ${ON_DARK}`,
+      spacing: { padding: 'px-5 md:px-8 lg:px-12 py-12 md:py-16' },
+    }}
+    logo={{
+      href: homeUrl(langCode),
+      'aria-label': nav.home,
+      label: nav.brand,
+      subtitle: nav.role,
+      orientation: 'vertical',
+      variant: 'link',
+      class: `items-start p-0 hover:no-underline ${ON_DARK}`,
+      labelClass: 'font-title text-3xl font-light leading-none',
+      subtitleClass: 'mt-2 text-[0.65rem] font-medium uppercase tracking-[0.32em] opacity-70',
+    }}
+    logoClass="mb-6"
+    disclaimer={`${addressLines(contact.address)}  \n[${PHONE_DISPLAY}](${PHONE_HREF})`}
+    disclaimerClass={`text-sm leading-relaxed opacity-85 ${ON_DARK}`}
+    footnote={footer.footnote}
+    footnoteClass={`text-xs opacity-60 ${ON_DARK}`}
+    languageToggle={{
+      ...LANGUAGES,
+      activeButtonConfig: { class: `font-semibold ${ON_DARK}` },
+      inactiveButtonConfig: { class: `opacity-60 hover:opacity-100 ${ON_DARK}` },
+    }}
+    languageToggleAlign="left"
+  />
+
+  <Button
+    {...WHATSAPP_ACTION}
+    aria-label={nav.whatsappLabel}
+    size="lg"
+    iconSize="size-7"
+    class="fixed right-5 bottom-5 z-40 size-14 justify-center p-0 shadow-lg md:right-8 md:bottom-8"
+  />
+</BaseLayout>

@@ -1,0 +1,102 @@
+site:
+  name: 'Giuseppe Morbelli, architetto'
+  site: 'https://morbelli.alfador.mx'
+  base: '/'
+  trailingSlash: false
+
+i18n:
+  default: 'it'
+  languages:
+    - code: 'it'
+      locale: 'it-IT'
+      basePath: '/'
+      direction: 'ltr'
+      label: 'Italiano'
+    - code: 'en'
+      locale: 'en-GB'
+      basePath: '/en'
+      direction: 'ltr'
+      label: 'English'
+    - code: 'ru'
+      locale: 'ru-RU'
+      basePath: '/ru'
+      direction: 'ltr'
+      label: 'Русский'
+    - code: 'da'
+      locale: 'da-DK'
+      basePath: '/da'
+      direction: 'ltr'
+      label: 'Dansk'
+
+metadata:
+  title:
+    default: 'Giuseppe Morbelli, architetto'
+    template: '%s | Giuseppe Morbelli'
+  description: 'Giuseppe Morbelli, architetto ad Acqui Terme: case, piscine e recuperi di rustici tra il Monferrato e le Langhe, in Piemonte.'
+  author: 'Giuseppe Morbelli'
+  keywords:
+    [
+      'architetto',
+      'Acqui Terme',
+      'Piemonte',
+      'Monferrato',
+      'Langhe',
+      'ristrutturazione',
+      'recupero rustici',
+      'piscine',
+      'casa in Italia',
+    ]
+  charset: 'UTF-8'
+  robots:
+    index: true
+    follow: true
+
+  theme:
+    color: '#F7F5F1'
+    colorScheme: 'only light'
+
+  icons:
+    favicon: '/favicon.svg'
+
+  openGraph:
+    site_name: 'Giuseppe Morbelli, architetto'
+    locale: 'it_IT'
+    localeAlternate: ['en_GB', 'ru_RU', 'da_DK']
+    type: 'website'
+    images:
+      - url: '/og-image.jpg'
+        width: 1200
+        height: 630
+        alt: 'Casa di Cartosio, ristrutturazione di Giuseppe Morbelli'
+        type: 'image/jpeg'
+
+  twitter:
+    cardType: 'summary_large_image'
+    image: '/og-image.jpg'
+    imageAlt: 'Casa di Cartosio, ristrutturazione di Giuseppe Morbelli'
+
+  localized:
+    en:
+      title:
+        default: 'Giuseppe Morbelli, architect'
+        template: '%s | Giuseppe Morbelli'
+      description: 'Giuseppe Morbelli, architect in Acqui Terme: houses, pools and farmhouse restorations between Monferrato and the Langhe, in Piedmont.'
+      openGraph:
+        locale: 'en_GB'
+        localeAlternate: ['it_IT', 'ru_RU', 'da_DK']
+    ru:
+      title:
+        default: 'Джузеппе Морбелли, архитектор'
+        template: '%s | Giuseppe Morbelli'
+      description: 'Джузеппе Морбелли, архитектор в Акви-Терме: дома, бассейны и реставрация сельских домов между Монферрато и Ланге, в Пьемонте.'
+      openGraph:
+        locale: 'ru_RU'
+        localeAlternate: ['it_IT', 'en_GB', 'da_DK']
+    da:
+      title:
+        default: 'Giuseppe Morbelli, arkitekt'
+        template: '%s | Giuseppe Morbelli'
+      description: 'Giuseppe Morbelli, arkitekt i Acqui Terme: huse, pools og restaurering af landhuse mellem Monferrato og Langhe i Piemonte.'
+      openGraph:
+        locale: 'da_DK'
+        localeAlternate: ['it_IT', 'en_GB', 'ru_RU']

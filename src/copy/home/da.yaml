@@ -1,0 +1,153 @@
+pageTitle: 'Arkitekt i Acqui Terme'
+
+nav:
+  brand: 'Giuseppe Morbelli'
+  role: 'Arkitekt'
+  home: 'Giuseppe Morbelli, arkitekt: til toppen'
+  anchors:
+    piemonte: 'Piemonte'
+    progetti: 'Projekter'
+    contatti: 'Kontakt'
+    siti-amici: 'Venner'
+  menuLabel: 'Åbn menuen'
+  menuTitle: 'Menu'
+  whatsapp: 'Skriv til mig'
+  whatsappLabel: 'Skriv til mig på WhatsApp'
+
+hero:
+  tagline: 'Piemonte'
+  title: 'Drømmer du om et hus i Italien, er Piemonte stedet for dig'
+  lead: 'En rolig egn, rig på historie, kultur og tradition, som venter på at blive opdaget og levet i.'
+  body: 'Her kan du slappe af eller dyrke aktiviteter i det fri, blandt fin mad og fremragende vine, i et bakket landskab, der vil fortrylle dig.'
+  action: 'Se projekterne'
+  carouselLabel: 'Projekter udført i Piemonte'
+
+territory:
+  tagline: 'Området'
+  title: 'Mellem Monferrato og Langhe'
+  subtitle: 'Vi arbejder i bakkerne mellem Monferrato og Langhe, med hurtige forbindelser ad vej og med fly.'
+  distances:
+    mare: 'til havet'
+    alba: 'til Alba (CN)'
+    genova: 'til Genova'
+    torino: 'til Torino'
+    milano: 'til Milano'
+  mapTitle: 'Kort: tegnestuen i Acqui Terme'
+  marker: 'Tegnestue Morbelli, Acqui Terme'
+
+projects:
+  tagline: 'Projekter'
+  title: 'Huse, pools og restaureringer i Piemontes bakker'
+  subtitle: 'Restaurerede gårde og landhuse, nybyggeri og pools, ofte for dem, der har valgt Piemonte langvejs fra.'
+  filters:
+    tutti: 'Alle'
+    casa: 'Huse'
+    piscina: 'Pools'
+    infrastruttura: 'Anlæg'
+  categories:
+    casa: 'Hus'
+    piscina: 'Pool'
+    infrastruttura: 'Anlæg'
+  work:
+    intervento: 'Arbejder'
+    ristrutturazione: 'Restaurering'
+    realizzazione: 'Udført'
+    costruzione: 'Nybyggeri'
+  countries:
+    DK: 'Danmark'
+    NL: 'Holland'
+    IT: 'Italien'
+  fields:
+    owners: 'Ejere'
+    work: 'Arbejder'
+    location: 'Beliggenhed'
+    website: 'Hjemmeside'
+  region: 'Piemonte, Italien'
+  since: 'siden {year}'
+  open: 'Åbn projektet'
+  photosLabel: 'Billeder af projektet'
+  items:
+    bistagno:
+      title: 'Hus i Bistagno'
+      description: |
+        Huset er en typisk enligt beliggende gård i Monferratos bakker. Det ligger i Bistagno kommune, på en skråning med udsigt over hele Bormida-dalen.
+
+        I 1970’erne gennemgik det en hårdhændet vedligeholdelse, som i høj grad ødelagde dets karakter.
+    puntoVerdePonti:
+      title: 'Agriturismo “Punto Verde Ponti”'
+      description: 'Restaurering af et landbrugskompleks ved Pian dei Verdi i Ponti, omdannet til agriturismo.'
+    piscinaBubbio2:
+      title: 'Pool i Bubbio II'
+      description: 'En pool med udsigt over dalen, lagt ind i skråningen ved siden af det restaurerede landhus.'
+    piscinaBubbio1:
+      title: 'Pool i Bubbio I'
+      description: 'En infinity-pool, der åbner udsigten mod bakkerne i Langa Astigiana.'
+    piscinaMango:
+      title: 'Pool i Mango'
+      description: 'En pool bygget sammen med restaureringen af huset i San Donato, midt i Langhe.'
+    piscinaCartosio:
+      title: 'Pool i Cartosio'
+      description: 'En pool mellem skovene i Erro-dalen, en del af restaureringen af gården i Soliè.'
+    piscinaCavatore:
+      title: 'Pool i Cavatore'
+      description: 'Pool og solterrasse foran landhuset i Valle Orecchie, med udsigt over bakkerne ved Acqui.'
+    piscinaSessame:
+      title: 'Pool i Sessame'
+      description: 'En blødt formet pool med brede trin, holdt af en stenmur.'
+    casaBubbio2:
+      title: 'Hus i Bubbio II'
+      description: 'Restaurering af et stenhus fra Langa: murstenshvælvinger, synlige bjælker og en hems i stål.'
+    casaCavatore:
+      title: 'Hus i Cavatore'
+      description: 'Restaurering af et landhus i sten og puds, i dag et feriehus.'
+    casaMango:
+      title: 'Hus i San Donato di Mango'
+      description: 'Restaurering af et stenhus i tre etager blandt San Donatos vinmarker.'
+    casaCartosio:
+      title: 'Hus i Cartosio'
+      description: 'Restaurering af en gård med buet portik, omgivet af Erro-dalens grønne natur.'
+    casaSessame:
+      title: 'Hus i Sessame'
+      description: 'Indvendige arbejder i et eksisterende hus: nye buede åbninger og en lysere planløsning.'
+    casaTullio:
+      title: 'Tullios hus'
+      description: 'Et nyt hus i ét plan med buer i blank mur, ved Borella i Cassine.'
+
+contact:
+  tagline: 'Kontakt'
+  title: 'Lad os tale om dit projekt'
+  subtitle: 'Et hus, der skal restaureres, en pool eller en besigtigelse: ring eller skriv til mig.'
+  addressTitle: 'Tegnestue'
+  address: |
+    Via Don Minzoni
+    15011 Acqui Terme (AL)
+    Italien
+  phoneTitle: 'Telefon'
+  call: 'Ring til mig'
+  emailTitle: 'E-mail'
+  emailPending: 'E-mailadresse følger snart'
+  form:
+    title: 'Skriv til mig'
+    name: 'Navn'
+    email: 'E-mail'
+    message: 'Besked'
+    submit: 'Send'
+    mailtoMessage: 'Dit mailprogram er åbnet: tjek beskeden, og send den.'
+    pending: 'Formularen virker, så snart e-mailadressen er klar.'
+
+friends:
+  tagline: 'Venner'
+  title: 'Huse, der i dag tager imod gæster'
+  items:
+    puntoVerdePonti:
+      title: 'Punto Verde Ponti'
+      content: 'Agriturismo i Ponti, i bakkerne i Alto Monferrato.'
+    casaSulie:
+      title: 'Casa Sulie'
+      content: 'Feriehus i Cartosio, i Erro-dalen.'
+    casaTulipaRosa:
+      title: 'Casa Tuliparosa'
+      content: 'Feriehus i Cavatore, over Acqui Terme.'
+
+footer:
+  footnote: '© 2026 Giuseppe Morbelli, arkitekt · Acqui Terme (AL), Italien'

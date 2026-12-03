@@ -1,0 +1,489 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import ContactForm from '@alfadormx/blocks/composite/ContactForm.astro';
+import ContentCarousel from '@alfadormx/blocks/composite/ContentCarousel.astro';
+import ItemsGrid from '@alfadormx/blocks/composite/ItemsGrid.astro';
+import Tabs from '@alfadormx/blocks/composite/Tabs.astro';
+import Container from '@alfadormx/blocks/layout/Container.astro';
+import ModalBlock from '@alfadormx/blocks/layout/Modal.astro';
+import TwoColumnContainer from '@alfadormx/blocks/layout/TwoColumnContainer.astro';
+import Button from '@alfadormx/blocks/primitives/Button.astro';
+import ContentCarouselItem from '@alfadormx/blocks/primitives/ContentCarouselItem.astro';
+import Headline from '@alfadormx/blocks/primitives/Headline.astro';
+import Image from '@alfadormx/blocks/primitives/Image.astro';
+import MapBlock from '@alfadormx/blocks/primitives/Map.astro';
+import type { ItemProps } from '@alfadormx/blocks/types/item';
+import type { ItemsGridItem } from '@alfadormx/blocks/types/itemsgrid';
+import { renderRichText } from '@alfadormx/blocks/utils/richText';
+import { localizedPaths, useCopy } from '@alfadormx/blocks/copy';
+import {
+  EMAIL_ADDRESS,
+  FORM_ADDRESS,
+  FRIENDS,
+  GEO,
+  HERO_SLIDES,
+  LABEL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  PROJECTS,
+  SECTION_HEADLINE,
+  WHATSAPP_ACTION,
+  addressLines,
+  imagePath,
+  modalId,
+  projectNumber,
+  years,
+  type Category,
+  type Project,
+} from '~/site';
+
+export const getStaticPaths = () => localizedPaths();
+
+const { langCode, copy: c } = useCopy(Astro, 'home');
+const p = c.projects;
+
+const DISTANCES = [
+  { km: 50, key: 'mare' },
+  { km: 60, key: 'alba' },
+  { km: 74, key: 'genova' },
+  { km: 120, key: 'torino' },
+  { km: 130, key: 'milano' },
+] as const;
+
+const numbered = PROJECTS.map((project, index) => ({ project, number: projectNumber(index) }));
+
+const location = (project: Project) => `${project.place}, ${project.comune} (${project.provincia})`;
+
+const facts = (project: Project) =>
+  [
+    p.categories[project.category],
+    `${project.comune} (${project.provincia})`,
+    years(project, p.since),
+  ].join(' · ');
+
+function card({ project, number }: (typeof numbered)[number]): ItemsGridItem {
+  return {
+    image: {
+      src: imagePath(project.photos[0]),
+      alt: p.items[project.slug].title,
+      layout: project.logo ? 'contained' : 'responsive',
+      aspectRatio: 4 / 3,
+      widths: [400, 640, 960],
+      sizes: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+      class: project.logo ? 'bg-white p-6' : '',
+    },
+    title: `<span class="block mb-2 font-body ${LABEL}">${number}</span>${p.items[project.slug].title}`,
+    content: facts(project),
+    actions: [
+      {
+        label: p.open,
+        'aria-label': `${p.open}: ${p.items[project.slug].title}`,
+        'data-modal-trigger': modalId(project.slug),
+        'aria-haspopup': 'dialog',
+        variant: 'link',
+        size: 'sm',
+        iconPosition: 'right',
+        icon: { name: 'tabler:arrow-up-right' },
+        class:
+          'p-0 text-[0.7rem] uppercase tracking-[0.22em] after:absolute after:inset-0 after:content-[""]',
+      },
+    ],
+  };
+}
+
+const CARD: Partial<ItemProps> = {
+  class: 'project-card relative items-start text-left gap-0',
+  mediaClass: 'w-full aspect-[4/3] overflow-hidden mb-5',
+  titleTag: 'h3',
+  titleClass: 'w-full text-left font-title font-normal text-2xl leading-tight tracking-tight mb-2',
+  textClass: 'w-full text-left text-sm text-muted mb-3',
+  contentClass: 'items-start',
+};
+
+const FILTERS: ('tutti' | Category)[] = ['tutti', 'casa', 'piscina', 'infrastruttura'];
+
+const panels = FILTERS.map((filter) => {
+  const list =
+    filter === 'tutti' ? numbered : numbered.filter((n) => n.project.category === filter);
+  return { label: `${p.filters[filter]} (${list.length})`, items: list.map(card) };
+});
+
+function modalFacts(project: Project): ItemProps[] {
+  const rows: ItemProps[] = [
+    { title: p.fields.owners, content: `**${project.owners}** (${p.countries[project.country]})` },
+    { title: p.fields.work, content: `${p.work[project.work]} ${years(project, p.since)}` },
+    { title: p.fields.location, content: `${location(project)}  \n${p.region}` },
+  ];
+  if (project.website) {
+    const host = project.website.replace(/^https?:\/\/(www\.)?/, '');
+    rows.push({
+      title: p.fields.website,
+      content: `<a href="${project.website}" target="_blank" rel="noopener">${host}</a>`,
+    });
+  }
+  return rows;
+}
+
+const contactItems: ItemProps[] = [
+  {
+    title: c.contact.addressTitle,
+    content: addressLines(c.contact.address),
+  },
+  {
+    title: c.contact.phoneTitle,
+    content: `[${PHONE_DISPLAY}](${PHONE_HREF})`,
+    actions: [
+      {
+        label: c.contact.call,
+        href: PHONE_HREF,
+        icon: { name: 'tabler:phone' },
+        variant: 'outline',
+        intent: 'neutral',
+      },
+      { ...WHATSAPP_ACTION, label: c.nav.whatsapp },
+    ],
+  },
+  {
+    title: c.contact.emailTitle,
+    content: EMAIL_ADDRESS
+      ? `[${EMAIL_ADDRESS}](mailto:${EMAIL_ADDRESS})`
+      : `<span class="text-muted italic">${c.contact.emailPending}</span>`,
+  },
+];
+
+const friends: ItemProps[] = FRIENDS.map((friend) => ({
+  title: c.friends.items[friend.key].title,
+  content: c.friends.items[friend.key].content,
+  actions: [
+    {
+      label: friend.host,
+      href: friend.href,
+      target: '_blank',
+      variant: 'link',
+      iconPosition: 'right',
+      icon: { name: 'tabler:arrow-up-right' },
+      class: 'p-0 after:absolute after:inset-0 after:content-[""]',
+    },
+  ],
+}));
+---
+
+<Layout langCode={langCode} metadata={{ title: { default: c.pageTitle } }}>
+  <div id="piemonte" class="relative bg-tertiary">
+    <ContentCarousel
+      loop
+      autoplay={{ delay: 6000, pauseOnHover: false }}
+      ariaLabel={c.hero.carouselLabel}
+      showIndicators={false}
+      prevButton={{ class: 'bg-background/80 hover:bg-background text-emphasis' }}
+      nextButton={{ class: 'bg-background/80 hover:bg-background text-emphasis' }}
+    >
+      {HERO_SLIDES.map((slide, n) => (
+        <ContentCarouselItem content={{ air: 'none', widthType: 'full' }}>
+          <div class="relative h-[62svh] w-full md:h-[calc(100svh-5.5rem)] md:min-h-[600px]">
+            <Image
+              src={imagePath(slide.photo)}
+              alt={p.items[slide.slug].title}
+              layout="cover"
+              widths={[960, 1440, 1920, 2880]}
+              sizes="100vw"
+              loading={n === 0 ? 'eager' : 'lazy'}
+              fetchpriority={n === 0 ? 'high' : 'auto'}
+              class="absolute inset-0 h-full w-full"
+            />
+            <p class="bg-background/90 text-emphasis absolute bottom-0 left-0 m-0 px-4 py-2 md:left-auto md:right-28 font-title text-base italic md:text-lg">
+              {p.items[slide.slug].title}
+            </p>
+          </div>
+        </ContentCarouselItem>
+      ))}
+    </ContentCarousel>
+
+    <div class="bg-background md:bg-background/92 relative px-5 py-10 md:absolute md:top-10 md:left-12 md:max-w-xl md:p-10 md:backdrop-blur-sm lg:left-16 lg:max-w-2xl lg:p-12">
+      <Headline
+        {...SECTION_HEADLINE}
+        htmlTag="h1"
+        tagline={c.hero.tagline}
+        title={c.hero.title}
+        subtitle={c.hero.lead}
+        class="mt-0 mb-6 space-y-4"
+        titleClass="font-light text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-0"
+        subtitleClass="mt-6 text-lg text-normal leading-relaxed"
+      />
+      <p class="text-muted m-0 mb-8 leading-relaxed">{c.hero.body}</p>
+      <Button
+        href="#progetti"
+        label={c.hero.action}
+        variant="solid"
+        intent="primary"
+        icon={{ name: 'tabler:arrow-down' }}
+        iconPosition="right"
+        class="px-6"
+      />
+    </div>
+  </div>
+
+  <Container spacing={{ padding: 'py-20 md:py-28 px-5 md:px-8 lg:px-12' }}>
+    <TwoColumnContainer
+      htmlTag="div"
+      responsive
+      breakpoint="lg:"
+      gap="loose"
+      content={{ air: 'none' }}
+    >
+      <div slot="left">
+        <Headline
+          {...SECTION_HEADLINE}
+          tagline={c.territory.tagline}
+          title={c.territory.title}
+          subtitle={c.territory.subtitle}
+          class="mt-0 mb-12 space-y-4"
+        />
+        <ItemsGrid
+          columns={3}
+          gap="loose"
+          items={DISTANCES.map((d) => ({
+            title: `${d.km} km`,
+            content: c.territory.distances[d.key],
+          }))}
+          defaultItemConfig={{
+            class: 'items-start text-left border-t border-border-emphasis pt-4',
+            contentClass: 'items-start',
+            titleClass:
+              'w-full text-left font-title font-light text-4xl md:text-5xl text-emphasis mb-1',
+            textClass: `w-full text-left ${LABEL} mb-0`,
+          }}
+        />
+      </div>
+      <div slot="right" class="lg:pt-2">
+        <MapBlock
+          lat={GEO.lat}
+          lon={GEO.lon}
+          zoom={10}
+          markerTitle={c.territory.marker}
+          title={c.territory.mapTitle}
+          height="520px"
+          class="border border-border grayscale-[35%]"
+        />
+      </div>
+    </TwoColumnContainer>
+  </Container>
+
+  <Container
+    class="bg-surface border-y border-border"
+    spacing={{ padding: 'py-20 md:py-28 px-5 md:px-8 lg:px-12' }}
+  >
+    <Headline
+      {...SECTION_HEADLINE}
+      anchorId="progetti"
+      tagline={p.tagline}
+      title={p.title}
+      subtitle={p.subtitle}
+    />
+    <Tabs
+      items={panels.map((panel) => ({ label: panel.label }))}
+      container={{
+        htmlTag: 'div',
+        content: { air: 'none' },
+        spacing: { padding: 'p-0 md:p-0 lg:p-0' },
+      }}
+      tabList={{ class: 'mb-12 flex-wrap gap-x-8 gap-y-2 border-b border-border' }}
+      defaultItemConfig={{
+        variant: 'link',
+        intent: 'neutral',
+        size: 'sm',
+        class:
+          '-mb-px border-b-2 border-transparent px-0 pb-3 text-[0.75rem] uppercase tracking-[0.2em] text-muted hover:text-emphasis hover:no-underline',
+      }}
+      activeItemConfig={{ class: 'border-primary text-emphasis font-semibold' }}
+    >
+      {panels.map((panel, n) => (
+        <ItemsGrid
+          slot={`panel-${n}`}
+          columns={3}
+          gap="loose"
+          items={panel.items}
+          defaultItemConfig={CARD}
+        />
+      ))}
+    </Tabs>
+  </Container>
+
+  {numbered.map(({ project, number }) => (
+    <ModalBlock
+      id={modalId(project.slug)}
+      size="xl"
+      class="bg-background max-h-[92svh] w-[min(64rem,94vw)] max-w-none overflow-y-auto p-0"
+      aria-label={p.items[project.slug].title}
+    >
+      {project.photos.length > 1 ? (
+        <ContentCarousel loop ariaLabel={p.photosLabel} class="bg-tertiary">
+          {project.photos.map((photo) => (
+            <ContentCarouselItem content={{ air: 'none', widthType: 'full' }}>
+              <Image
+                src={imagePath(photo)}
+                alt={p.items[project.slug].title}
+                layout="responsive"
+                aspectRatio={16 / 9}
+                widths={[800, 1280, 1920]}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                class="w-full"
+              />
+            </ContentCarouselItem>
+          ))}
+        </ContentCarousel>
+      ) : (
+        <Image
+          src={imagePath(project.photos[0])}
+          alt={p.items[project.slug].title}
+          layout={project.logo ? 'contained' : 'responsive'}
+          aspectRatio={16 / 9}
+          widths={[800, 1280, 1920]}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          class={project.logo ? 'w-full bg-white p-10' : 'w-full'}
+        />
+      )}
+      <div class="p-6 md:p-10">
+        <Headline
+          tagline={`${number} · ${p.categories[project.category]}`}
+          title={p.items[project.slug].title}
+          htmlTag="h2"
+          class="mt-0 mb-8 space-y-3"
+          taglineClass={`${LABEL} text-primary`}
+          titleClass="font-light text-3xl md:text-4xl tracking-tight mb-0"
+        />
+        <TwoColumnContainer
+          htmlTag="div"
+          responsive
+          ratio="2:3"
+          gap="loose"
+          content={{ air: 'none' }}
+        >
+          <ItemsGrid
+            slot="left"
+            columns={1}
+            gap="tight"
+            items={modalFacts(project)}
+            defaultItemConfig={{
+              class: 'items-start text-left border-t border-border pt-3',
+              contentClass: 'items-start',
+              titleClass: `w-full text-left ${LABEL} mb-1`,
+              textClass: 'w-full text-left text-sm text-normal mb-0',
+            }}
+          />
+          <div slot="right" class="prose prose-neutral max-w-none text-normal">
+            <Fragment set:html={renderRichText(p.items[project.slug].description)} />
+          </div>
+        </TwoColumnContainer>
+      </div>
+    </ModalBlock>
+  ))}
+
+  <Container spacing={{ padding: 'py-20 md:py-28 px-5 md:px-8 lg:px-12' }}>
+    <TwoColumnContainer
+      htmlTag="div"
+      responsive
+      breakpoint="lg:"
+      gap="loose"
+      content={{ air: 'none' }}
+    >
+      <div slot="left">
+        <Headline
+          {...SECTION_HEADLINE}
+          anchorId="contatti"
+          tagline={c.contact.tagline}
+          title={c.contact.title}
+          subtitle={c.contact.subtitle}
+        />
+        <ItemsGrid
+          columns={1}
+          gap="normal"
+          items={contactItems}
+          defaultItemConfig={{
+            class: 'items-start text-left border-t border-border pt-4',
+            contentClass: 'items-start',
+            titleClass: `w-full text-left ${LABEL} mb-2`,
+            textClass: 'w-full text-left text-lg text-normal mb-0 leading-relaxed',
+            actionsClass: 'flex flex-wrap gap-2 mt-4',
+          }}
+        />
+      </div>
+      <div slot="right" class="bg-surface border border-border p-6 md:p-10">
+        <ContactForm
+          action={{ type: 'mailto', address: FORM_ADDRESS }}
+          headline={{
+            title: c.contact.form.title,
+            htmlTag: 'h3',
+            class: 'mt-0 mb-6',
+            titleClass: 'font-light text-3xl tracking-tight mb-0',
+          }}
+          container={{
+            htmlTag: 'div',
+            content: { air: 'none' },
+            spacing: { padding: 'p-0 md:p-0 lg:p-0' },
+          }}
+          fields={[
+            {
+              control: 'input',
+              name: 'name',
+              label: c.contact.form.name,
+              required: true,
+              autocomplete: 'name',
+            },
+            {
+              control: 'input',
+              name: 'email',
+              type: 'email',
+              label: c.contact.form.email,
+              required: true,
+              autocomplete: 'email',
+            },
+            {
+              control: 'textarea',
+              name: 'message',
+              label: c.contact.form.message,
+              required: true,
+              rows: 5,
+            },
+          ]}
+          defaultFieldConfig={{ shape: 'square' }}
+          submitButton={{
+            label: c.contact.form.submit,
+            variant: 'solid',
+            intent: 'primary',
+            class: 'px-8',
+            disabled: !EMAIL_ADDRESS,
+          }}
+          mailtoMessage={c.contact.form.mailtoMessage}
+        />
+        {!EMAIL_ADDRESS && (
+          <p class="text-muted mt-4 mb-0 text-sm italic">{c.contact.form.pending}</p>
+        )}
+      </div>
+    </TwoColumnContainer>
+  </Container>
+
+  <Container
+    class="bg-elevated border-t border-border"
+    spacing={{ padding: 'py-20 md:py-24 px-5 md:px-8 lg:px-12' }}
+  >
+    <Headline
+      {...SECTION_HEADLINE}
+      anchorId="siti-amici"
+      tagline={c.friends.tagline}
+      title={c.friends.title}
+      class="mt-0 mb-12 space-y-4 max-w-3xl"
+    />
+    <ItemsGrid
+      columns={3}
+      gap="loose"
+      items={friends}
+      defaultItemConfig={{
+        class: 'relative items-start text-left border-t border-border-emphasis pt-5',
+        contentClass: 'items-start',
+        titleClass: 'w-full text-left font-title font-normal text-2xl mb-2',
+        textClass: 'w-full text-left text-muted mb-2',
+      }}
+    />
+  </Container>
+</Layout>

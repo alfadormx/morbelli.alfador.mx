@@ -1,0 +1,153 @@
+pageTitle: 'Architetto ad Acqui Terme'
+
+nav:
+  brand: 'Giuseppe Morbelli'
+  role: 'Architetto'
+  home: 'Giuseppe Morbelli, architetto: torna all’inizio'
+  anchors:
+    piemonte: 'Il Piemonte'
+    progetti: 'Progetti'
+    contatti: 'Contatti'
+    siti-amici: 'Siti amici'
+  menuLabel: 'Apri il menu'
+  menuTitle: 'Menu'
+  whatsapp: 'Scrivimi'
+  whatsappLabel: 'Scrivimi su WhatsApp'
+
+hero:
+  tagline: 'Il Piemonte'
+  title: 'Se il tuo sogno è una casa in Italia, il Piemonte è ciò che fa per te'
+  lead: 'Una regione tranquilla, ricca di storia, cultura e tradizione, tutta da scoprire e vivere.'
+  body: 'Qui puoi rilassarti o cimentarti in attività ricreative, tra delizie gastronomiche ed eccellenze enologiche, il tutto in un paesaggio collinare che ti incanterà.'
+  action: 'Guarda i progetti'
+  carouselLabel: 'Progetti realizzati in Piemonte'
+
+territory:
+  tagline: 'Il territorio'
+  title: 'Tra il Monferrato e le Langhe'
+  subtitle: 'Il territorio sul quale operiamo si snoda tra il Monferrato e le Langhe, in una posizione che consente rapidi collegamenti stradali e aerei.'
+  distances:
+    mare: 'dal mare'
+    alba: 'da Alba (CN)'
+    genova: 'da Genova'
+    torino: 'da Torino'
+    milano: 'da Milano'
+  mapTitle: 'Mappa: lo studio ad Acqui Terme'
+  marker: 'Studio Morbelli, Acqui Terme'
+
+projects:
+  tagline: 'Progetti'
+  title: 'Case, piscine e recuperi nelle colline piemontesi'
+  subtitle: 'Ristrutturazioni di cascine e rustici, nuove costruzioni e piscine, spesso per chi ha scelto il Piemonte da lontano.'
+  filters:
+    tutti: 'Tutti'
+    casa: 'Case'
+    piscina: 'Piscine'
+    infrastruttura: 'Infrastrutture'
+  categories:
+    casa: 'Casa'
+    piscina: 'Piscina'
+    infrastruttura: 'Infrastruttura'
+  work:
+    intervento: 'Intervento'
+    ristrutturazione: 'Ristrutturazione'
+    realizzazione: 'Realizzazione'
+    costruzione: 'Costruzione'
+  countries:
+    DK: 'Danimarca'
+    NL: 'Olanda'
+    IT: 'Italia'
+  fields:
+    owners: 'Proprietà'
+    work: 'Lavori'
+    location: 'Luogo'
+    website: 'Sito web'
+  region: 'Piemonte, Italia'
+  since: 'dal {year}'
+  open: 'Apri il progetto'
+  photosLabel: 'Fotografie del progetto'
+  items:
+    bistagno:
+      title: 'Casa di Bistagno'
+      description: |
+        La casa oggetto della ristrutturazione è la tipica cascina isolata presente nelle colline del Monferrato. È situata nel comune di Bistagno, in posizione collinare: da qui si può vedere l’intera valle Bormida.
+
+        Negli anni Settanta del Novecento ha subito un forte intervento di manutenzione, che l’ha snaturata fortemente.
+    puntoVerdePonti:
+      title: 'Agriturismo “Punto Verde Ponti”'
+      description: 'Ristrutturazione di un complesso rurale nella località Pian dei Verdi, a Ponti, trasformato in agriturismo.'
+    piscinaBubbio2:
+      title: 'Piscina di Bubbio II'
+      description: 'Una piscina affacciata sulla valle, inserita nel pendio accanto al rustico recuperato.'
+    piscinaBubbio1:
+      title: 'Piscina di Bubbio I'
+      description: 'Una vasca a sfioro che apre la vista sulle colline della Langa Astigiana.'
+    piscinaMango:
+      title: 'Piscina di Mango'
+      description: 'Piscina realizzata insieme al recupero della casa di San Donato, nel cuore delle Langhe.'
+    piscinaCartosio:
+      title: 'Piscina di Cartosio'
+      description: 'Una piscina tra i boschi della valle Erro, parte del recupero della cascina di Soliè.'
+    piscinaCavatore:
+      title: 'Piscina di Cavatore'
+      description: 'Piscina con solarium davanti al rustico di Valle Orecchie, con vista sulle colline di Acqui.'
+    piscinaSessame:
+      title: 'Piscina di Sessame'
+      description: 'Una vasca dalle forme morbide con scala a gradoni, contenuta da un muro in pietra.'
+    casaBubbio2:
+      title: 'Casa di Bubbio II'
+      description: 'Recupero di un rustico in pietra di Langa: volte in mattoni, travi a vista e un soppalco in ferro.'
+    casaCavatore:
+      title: 'Casa di Cavatore'
+      description: 'Ristrutturazione di una casa rurale in pietra e intonaco, oggi casa vacanze.'
+    casaMango:
+      title: 'Casa di San Donato di Mango'
+      description: 'Recupero di una casa in pietra su tre piani tra i vigneti di San Donato.'
+    casaCartosio:
+      title: 'Casa di Cartosio'
+      description: 'Ristrutturazione di una cascina con portico ad arco, immersa nel verde della valle Erro.'
+    casaSessame:
+      title: 'Casa di Sessame'
+      description: 'Interventi interni su una casa esistente: nuove aperture ad arco e una distribuzione più luminosa.'
+    casaTullio:
+      title: 'La casa di Tullio'
+      description: 'Nuova casa a un piano con archi in mattoni a vista, nella località Borella di Cassine.'
+
+contact:
+  tagline: 'Contatti'
+  title: 'Parliamo del tuo progetto'
+  subtitle: 'Per una casa da ristrutturare, una piscina o un sopralluogo: chiamami o scrivimi.'
+  addressTitle: 'Studio'
+  address: |
+    Via Don Minzoni
+    15011 Acqui Terme (AL)
+    Italia
+  phoneTitle: 'Telefono'
+  call: 'Chiamami'
+  emailTitle: 'Email'
+  emailPending: 'Indirizzo email in arrivo'
+  form:
+    title: 'Scrivimi'
+    name: 'Nome'
+    email: 'Email'
+    message: 'Messaggio'
+    submit: 'Invia'
+    mailtoMessage: 'Si è aperto il tuo programma di posta: controlla il messaggio e invialo.'
+    pending: 'Il modulo sarà attivo appena sarà disponibile l’indirizzo email.'
+
+friends:
+  tagline: 'Siti amici'
+  title: 'Case che oggi accolgono ospiti'
+  items:
+    puntoVerdePonti:
+      title: 'Punto Verde Ponti'
+      content: 'Agriturismo a Ponti, sulle colline dell’Alto Monferrato.'
+    casaSulie:
+      title: 'Casa Sulie'
+      content: 'Casa vacanze a Cartosio, nella valle Erro.'
+    casaTulipaRosa:
+      title: 'Casa Tuliparosa'
+      content: 'Casa vacanze a Cavatore, sopra Acqui Terme.'
+
+footer:
+  footnote: '© 2026 Giuseppe Morbelli, architetto · Acqui Terme (AL)'

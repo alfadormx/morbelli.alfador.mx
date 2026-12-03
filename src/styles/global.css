@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap');
+
+@import '@alfadormx/blocks/blocks.css';
+
+/* "Calce e mattone": lime-plaster neutrals, a brick-red primary, Langhe green and ochre tuff.
+   Light only: config.yaml sets `colorScheme: 'only light'` and no dark values are defined.
+   Square corners everywhere; only `rounded-full` survives, for dots. */
+@theme static {
+  --font-title: 'Spectral', Georgia, serif;
+  --font-subtitle: 'Spectral', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-quote: 'Spectral', Georgia, serif;
+
+  --color-text: #2b2a28;
+  --color-subtext0: #4a4741;
+  --color-subtext1: #6b665e;
+  --color-overlay0: #c9c2b6;
+  --color-overlay1: #d4cec3;
+  --color-overlay2: #ddd8ce;
+  --color-surface0: #efebe4;
+  --color-surface1: #e9e5dd;
+  --color-surface2: #e2ddd4;
+  --color-base: #f7f5f1;
+  --color-mantle: #efebe4;
+  --color-crust: #fbfaf7;
+
+  --color-background: #f7f5f1;
+  --color-surface: #ffffff;
+  --color-elevated: #efebe4;
+  --color-normal: #2b2a28;
+  --color-muted: #6b665e;
+  --color-emphasis: #161513;
+  --color-border: #e2ddd4;
+  --color-border-emphasis: #c9c2b6;
+
+  --color-primary: #8c2f1f;
+  --color-primary-hover: #73261a;
+  --color-secondary: #5e6b4e;
+  --color-secondary-hover: #4e5a40;
+  --color-tertiary: #22211f;
+  --color-tertiary-hover: #3a3834;
+  --color-accent: #b8864b;
+  --color-accent-hover: #a07440;
+  --color-interactive: var(--color-primary);
+  --color-interactive-hover: var(--color-primary-hover);
+  --color-link: var(--color-primary);
+  --color-link-hover: var(--color-primary-hover);
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+}
+
+html {
+  color-scheme: only light;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-background));
+  color: var(--color-emphasis);
+}
+
+/* Project cards: the photo eases in on hover, inside its own frame. */
+.project-card img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card:hover img,
+.project-card:focus-visible img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card img {
+    transition: none;
+  }
+}

@@ -1,0 +1,153 @@
+pageTitle: 'Architect in Acqui Terme'
+
+nav:
+  brand: 'Giuseppe Morbelli'
+  role: 'Architect'
+  home: 'Giuseppe Morbelli, architect: back to the top'
+  anchors:
+    piemonte: 'Piedmont'
+    progetti: 'Projects'
+    contatti: 'Contact'
+    siti-amici: 'Friends'
+  menuLabel: 'Open the menu'
+  menuTitle: 'Menu'
+  whatsapp: 'Message me'
+  whatsappLabel: 'Message me on WhatsApp'
+
+hero:
+  tagline: 'Piedmont'
+  title: 'If your dream is a home in Italy, Piedmont is the place for you'
+  lead: 'A quiet region, rich in history, culture and tradition, waiting to be discovered and lived.'
+  body: 'Here you can relax or try your hand at outdoor activities, among fine food and outstanding wines, all in a landscape of rolling hills that will enchant you.'
+  action: 'See the projects'
+  carouselLabel: 'Projects built in Piedmont'
+
+territory:
+  tagline: 'The area'
+  title: 'Between Monferrato and the Langhe'
+  subtitle: 'We work across the hills between Monferrato and the Langhe, with quick road and air connections.'
+  distances:
+    mare: 'to the sea'
+    alba: 'to Alba (CN)'
+    genova: 'to Genoa'
+    torino: 'to Turin'
+    milano: 'to Milan'
+  mapTitle: 'Map: the studio in Acqui Terme'
+  marker: 'Studio Morbelli, Acqui Terme'
+
+projects:
+  tagline: 'Projects'
+  title: 'Houses, pools and restorations in the Piedmont hills'
+  subtitle: 'Restored farmhouses and rustic buildings, new homes and pools, often for people who chose Piedmont from far away.'
+  filters:
+    tutti: 'All'
+    casa: 'Houses'
+    piscina: 'Pools'
+    infrastruttura: 'Facilities'
+  categories:
+    casa: 'House'
+    piscina: 'Pool'
+    infrastruttura: 'Facility'
+  work:
+    intervento: 'Works'
+    ristrutturazione: 'Renovation'
+    realizzazione: 'Built'
+    costruzione: 'New build'
+  countries:
+    DK: 'Denmark'
+    NL: 'Netherlands'
+    IT: 'Italy'
+  fields:
+    owners: 'Owners'
+    work: 'Works'
+    location: 'Location'
+    website: 'Website'
+  region: 'Piedmont, Italy'
+  since: 'since {year}'
+  open: 'Open the project'
+  photosLabel: 'Project photos'
+  items:
+    bistagno:
+      title: 'House in Bistagno'
+      description: |
+        The house is a typical isolated farmhouse in the Monferrato hills. It stands in the municipality of Bistagno, on a hillside with a view over the whole Bormida valley.
+
+        In the 1970s it went through heavy maintenance work that badly altered its character.
+    puntoVerdePonti:
+      title: '“Punto Verde Ponti” farm stay'
+      description: 'Renovation of a rural complex at Pian dei Verdi, in Ponti, turned into a farm stay.'
+    piscinaBubbio2:
+      title: 'Pool in Bubbio II'
+      description: 'A pool looking over the valley, set into the slope next to the restored farmhouse.'
+    piscinaBubbio1:
+      title: 'Pool in Bubbio I'
+      description: 'An infinity pool that opens the view onto the hills of the Langa Astigiana.'
+    piscinaMango:
+      title: 'Pool in Mango'
+      description: 'A pool built together with the restoration of the house in San Donato, in the heart of the Langhe.'
+    piscinaCartosio:
+      title: 'Pool in Cartosio'
+      description: 'A pool among the woods of the Erro valley, part of the restoration of the Soliè farmhouse.'
+    piscinaCavatore:
+      title: 'Pool in Cavatore'
+      description: 'A pool and sun terrace in front of the Valle Orecchie farmhouse, looking over the hills of Acqui.'
+    piscinaSessame:
+      title: 'Pool in Sessame'
+      description: 'A softly shaped pool with wide entry steps, held by a stone wall.'
+    casaBubbio2:
+      title: 'House in Bubbio II'
+      description: 'Restoration of a Langa stone farmhouse: brick vaults, exposed beams and a steel mezzanine.'
+    casaCavatore:
+      title: 'House in Cavatore'
+      description: 'Renovation of a stone and plaster country house, now a holiday home.'
+    casaMango:
+      title: 'House in San Donato di Mango'
+      description: 'Restoration of a three-storey stone house among the vineyards of San Donato.'
+    casaCartosio:
+      title: 'House in Cartosio'
+      description: 'Renovation of a farmhouse with an arched porch, surrounded by the green of the Erro valley.'
+    casaSessame:
+      title: 'House in Sessame'
+      description: 'Interior works on an existing house: new arched openings and a brighter layout.'
+    casaTullio:
+      title: 'Tullio’s house'
+      description: 'A new single-storey house with exposed brick arches, at Borella in Cassine.'
+
+contact:
+  tagline: 'Contact'
+  title: 'Let’s talk about your project'
+  subtitle: 'A house to restore, a pool or a site visit: call me or write to me.'
+  addressTitle: 'Studio'
+  address: |
+    Via Don Minzoni
+    15011 Acqui Terme (AL)
+    Italy
+  phoneTitle: 'Phone'
+  call: 'Call me'
+  emailTitle: 'Email'
+  emailPending: 'Email address coming soon'
+  form:
+    title: 'Write to me'
+    name: 'Name'
+    email: 'Email'
+    message: 'Message'
+    submit: 'Send'
+    mailtoMessage: 'Your mail app has opened: check the message and send it.'
+    pending: 'The form will work as soon as the email address is available.'
+
+friends:
+  tagline: 'Friends'
+  title: 'Houses that now welcome guests'
+  items:
+    puntoVerdePonti:
+      title: 'Punto Verde Ponti'
+      content: 'A farm stay in Ponti, in the hills of the Alto Monferrato.'
+    casaSulie:
+      title: 'Casa Sulie'
+      content: 'A holiday home in Cartosio, in the Erro valley.'
+    casaTulipaRosa:
+      title: 'Casa Tuliparosa'
+      content: 'A holiday home in Cavatore, above Acqui Terme.'
+
+footer:
+  footnote: '© 2026 Giuseppe Morbelli, architect · Acqui Terme (AL), Italy'
