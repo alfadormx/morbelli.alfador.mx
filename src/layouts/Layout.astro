@@ -8,6 +8,8 @@ import Button from '@alfadormx/blocks/primitives/Button.astro';
 import LanguageToggle from '@alfadormx/blocks/primitives/LanguageToggle.astro';
 import type { LanguageToggleProps } from '@alfadormx/blocks/types/languagetoggle';
 import type { MetaData } from '@alfadormx/blocks/types/metadata';
+import VercelAnalytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { useCopy } from '@alfadormx/blocks/copy';
 import {
   PHONE_DISPLAY,
@@ -41,6 +43,8 @@ const ON_DARK =
 ---
 
 <BaseLayout langCode={langCode} metadata={metadata}>
+  <VercelAnalytics />
+  <SpeedInsights />
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
